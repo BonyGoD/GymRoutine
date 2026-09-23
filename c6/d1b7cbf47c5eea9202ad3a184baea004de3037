@@ -1,0 +1,19 @@
+iosApp/iosApp/iosApp.entitlements
+  s_c5514e2af5e24b::t_801f2d9325d209 1-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c6d1b7cbf47c5eea9202ad3a184baea004de3037",
+  "prompts": {},
+  "sessions": {
+    "s_c5514e2af5e24b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "41766cee-06e1-4ea2-899d-181304014b82",
+        "model": "unknown"
+      },
+      "human_author": "BonyGoD <bonygod.dev@gmail.com>"
+    }
+  }
+}
