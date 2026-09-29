@@ -1,0 +1,14 @@
+iosApp/iosApp.xcodeproj/project.pbxproj
+  h_c38970fa199115 359,392
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b1640d6144a50e8a77efc1e4b3d3299b6c642a73",
+  "prompts": {},
+  "humans": {
+    "h_c38970fa199115": {
+      "author": "BonyGoD <bonygod.dev@gmail.com>"
+    }
+  }
+}
