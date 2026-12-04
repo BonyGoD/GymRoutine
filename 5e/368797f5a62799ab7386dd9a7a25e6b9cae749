@@ -1,0 +1,19 @@
+iosApp/iosApp.xcodeproj/project.pbxproj
+  s_d24830cd05c686::t_2b3c6011ad76b2 359,375,392,408
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5e368797f5a62799ab7386dd9a7a25e6b9cae749",
+  "prompts": {},
+  "sessions": {
+    "s_d24830cd05c686": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fa81fbf5-7dd2-4ff1-a722-abd89c37542e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "BonyGoD <bonygod.dev@gmail.com>"
+    }
+  }
+}
