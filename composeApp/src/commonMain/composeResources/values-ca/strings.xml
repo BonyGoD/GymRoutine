@@ -8,7 +8,7 @@
     <string name="common_back_description">Enrere</string>
     <string name="common_accept">Acceptar</string>
 
-    <string name="splash_screen_error_message">No s\'ha pogut carregar la teva sessió. Revisa la connexió i torna-ho a provar.</string>
+    <string name="splash_screen_error_message">No s'ha pogut carregar la teva sessió. Revisa la connexió i torna-ho a provar.</string>
     <string name="splash_screen_retry_button">Torna-ho a provar</string>
 
     <!-- Login screen -->
@@ -25,10 +25,10 @@
     <!-- Register screen -->
     <string name="register_screen_topbar_title">Crear compte</string>
     <string name="register_screen_title">Uneix-te a GymRoutine</string>
-    <string name="register_screen_subtitle">Comença a construir el teu pla d\'entrenament</string>
+    <string name="register_screen_subtitle">Comença a construir el teu pla d'entrenament</string>
     <string name="register_screen_confirm_password_label">Confirmar contrasenya</string>
     <string name="register_screen_register_button">Registrar-se</string>
-    <string name="register_screen_or_register_with">O registra\'t amb</string>
+    <string name="register_screen_or_register_with">O registra't amb</string>
     <string name="register_screen_google_register">Registrar-se amb Google</string>
 
     <!-- Complete profile screen -->
@@ -45,10 +45,10 @@
     <!-- Forgot password screen -->
     <string name="forgot_password_screen_topbar_title">Restablir contrasenya</string>
     <string name="forgot_password_screen_title">Has oblidat la teva contrasenya?</string>
-    <string name="forgot_password_screen_subtitle">Escriu el teu correu i t\'enviarem un enllaç.</string>
+    <string name="forgot_password_screen_subtitle">Escriu el teu correu i t'enviarem un enllaç.</string>
     <string name="forgot_password_screen_send_button">Enviar enllaç</string>
     <string name="forgot_password_screen_dialog_title">Correu enviat</string>
-    <string name="forgot_password_screen_dialog_message">Revisa la teva bústia per l\'enllaç de restabliment. Si no el trobes, mira a la carpeta de correu brossa o no desitjat.</string>
+    <string name="forgot_password_screen_dialog_message">Revisa la teva bústia per l'enllaç de restabliment. Si no el trobes, mira a la carpeta de correu brossa o no desitjat.</string>
 
     <!-- Validation errors -->
     <string name="error_invalid_email">Introdueix un correu electrònic vàlid</string>
@@ -62,7 +62,7 @@
     <string name="error_reset_password_generic">Error en restablir la contrasenya</string>
     <string name="error_reset_password_cooldown">Espera 5 minuts abans de tornar-ho a intentar.</string>
     <string name="error_social_sign_in_generic">Error en iniciar sessió amb proveïdor extern</string>
-    <string name="error_social_no_google_account">No s\'ha trobat cap compte de Google al dispositiu</string>
+    <string name="error_social_no_google_account">No s'ha trobat cap compte de Google al dispositiu</string>
     <string name="error_social_invalid_credential">Credencial de Google no vàlida</string>
     <string name="error_social_get_credential">Error en obtenir les credencials de Google</string>
     <string name="error_complete_profile_generic">Error en desar el teu perfil</string>
@@ -113,7 +113,7 @@
     <string name="routines_screen_share_error_own_email">No pots compartir una rutina amb tu mateix</string>
     <string name="routines_screen_share_error_network">Error de xarxa. Comprova la connexió</string>
     <string name="routines_screen_share_error_generic">Alguna cosa ha anat malament. Torna-ho a provar</string>
-    <string name="routines_screen_invite_title">%1$s t\'ha compartit «%2$s»</string>
+    <string name="routines_screen_invite_title">%1$s t'ha compartit «%2$s»</string>
     <string name="routines_screen_invite_unknown_sender">Algú</string>
     <string name="routines_screen_invite_accept">Acceptar</string>
     <string name="routines_screen_invite_decline">Rebutjar</string>
@@ -210,27 +210,27 @@
     <string name="profile_screen_save_button">Desar</string>
     <string name="profile_screen_delete_account">Elimina el compte</string>
     <string name="profile_screen_delete_account_title">Vols eliminar el teu compte?</string>
-    <string name="profile_screen_delete_account_message">S\'esborraran el teu compte, les teves rutines i tot l\'historial d\'entrenaments. Aquesta acció no es pot desfer.</string>
+    <string name="profile_screen_delete_account_message">S'esborraran el teu compte, les teves rutines i tot l'historial d'entrenaments. Aquesta acció no es pot desfer.</string>
     <string name="profile_screen_delete_account_confirm">Elimina</string>
     <string name="profile_screen_relogin_title">Torna a iniciar sessió</string>
-    <string name="profile_screen_relogin_message">Per seguretat, per eliminar el compte has d\'haver iniciat sessió fa poc. Tanca la sessió, torna a entrar i repeteix l\'esborrat.</string>
+    <string name="profile_screen_relogin_message">Per seguretat, per eliminar el compte has d'haver iniciat sessió fa poc. Tanca la sessió, torna a entrar i repeteix l'esborrat.</string>
     <string name="profile_screen_rest_alerts">Notificacions</string>
     <string name="profile_screen_rest_alerts_hint">Final de descans i rutines que et comparteixin</string>
     <string name="profile_screen_rest_alerts_on">Activades</string>
     <string name="profile_screen_rest_alerts_off">Desactivades</string>
-    <string name="profile_screen_rest_alerts_denied">Els avisos estan desactivats. Activa\'ls als ajustos del sistema, a les notificacions de GymRoutine.</string>
+    <string name="profile_screen_rest_alerts_denied">Els avisos estan desactivats. Activa'ls als ajustos del sistema, a les notificacions de GymRoutine.</string>
 
     <string name="tutorial_skip">Omet</string>
     <string name="tutorial_next">Següent</string>
     <string name="tutorial_create_routine">Crea la meva primera rutina</string>
     <string name="tutorial_welcome_title">Benvingut a GymRoutine!</string>
-    <string name="tutorial_welcome_description">T\'ensenyem en un minut tot el que pots fer. Pots ometre-ho quan vulguis.</string>
-    <string name="tutorial_home_title">El teu dia d\'un cop d\'ull</string>
-    <string name="tutorial_home_description">A Inici veus la rutina d\'avui, el calendari de la setmana, les kcal estimades, la teva constància i els teus rècords. Si t\'has saltat un entrenament, et proposa recuperar-lo.</string>
+    <string name="tutorial_welcome_description">T'ensenyem en un minut tot el que pots fer. Pots ometre-ho quan vulguis.</string>
+    <string name="tutorial_home_title">El teu dia d'un cop d'ull</string>
+    <string name="tutorial_home_description">A Inici veus la rutina d'avui, el calendari de la setmana, les kcal estimades, la teva constància i els teus rècords. Si t'has saltat un entrenament, et proposa recuperar-lo.</string>
     <string name="tutorial_routines_title">Crea les teves rutines</string>
     <string name="tutorial_routines_description">Crea rutines amb els seus exercicis, sèries, repeticions, pes i descans, i tria quins dies de la setmana toquen.</string>
     <string name="tutorial_workout_title">Entrena pas a pas</string>
-    <string name="tutorial_workout_description">Durant l\'entrenament marca cada sèrie, fes servir el cronòmetre de descans i actualitza el pes. Si un dia no pots amb un exercici, omet-lo.</string>
+    <string name="tutorial_workout_description">Durant l'entrenament marca cada sèrie, fes servir el cronòmetre de descans i actualitza el pes. Si un dia no pots amb un exercici, omet-lo.</string>
     <string name="tutorial_history_title">El teu historial</string>
     <string name="tutorial_history_description">Consulta tots els entrenaments que has completat, dia a dia.</string>
     <string name="tutorial_evolution_title">Mesura el teu progrés</string>
