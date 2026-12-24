@@ -1,0 +1,21 @@
+docs/privacy-policy.html
+  s_8528a25215a458::t_f351c2831485ae 115,145-155,174,181,209-213,229,232-233,242,263
+docs/support.html
+  s_8528a25215a458::t_a0e1015a31bdab 174
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4b096c7bca85ad26353f6678e3721b9b74323f0a",
+  "prompts": {},
+  "sessions": {
+    "s_8528a25215a458": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "09bcde8e-33cc-4297-a4e3-08e671008e84",
+        "model": "unknown"
+      },
+      "human_author": "BonyGoD <bonygod.dev@gmail.com>"
+    }
+  }
+}
