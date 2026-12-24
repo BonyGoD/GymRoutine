@@ -112,7 +112,7 @@
         <strong>Nombre de la aplicación:</strong> GymRoutine<br>
         <strong>Responsable:</strong> Iván Boniquet (BonyGoD)<br>
         <strong>Contacto:</strong> bonygod.dev@gmail.com<br>
-        <strong>Última actualización:</strong> 24/09/2026
+        <strong>Última actualización:</strong> 24/12/2026
     </div>
 
     <p>Esta Política de Privacidad describe qué datos recoge <strong>GymRoutine</strong>, para qué los usa y qué puedes hacer con ellos. GymRoutine es una aplicación para crear rutinas de gimnasio y registrar entrenamientos, disponible en Android e iOS.</p>
@@ -143,6 +143,17 @@
     </div>
 
     <div class="info-box">
+        <h3><span class="emoji">📤</span>Rutinas compartidas y notificaciones</h3>
+        <p>Puedes enviar una rutina a otra persona escribiendo su correo. Es opcional y solo ocurre cuando tú lo decides. En ese caso guardamos una invitación con:</p>
+        <ul>
+            <li>Tu identificador de usuario y tu nombre, para que la otra persona sepa quién se la envía</li>
+            <li>El correo del destinatario</li>
+            <li>La rutina: nombre, días y ejercicios, con sus series, repeticiones y tiempos de descanso. <strong>No</strong> se incluyen tus pesos, tu historial ni tu perfil físico</li>
+        </ul>
+        <p>Para poder avisarte cuando te envían una rutina, guardamos también el identificador de notificaciones de tu dispositivo, su sistema operativo y el idioma de la app.</p>
+    </div>
+
+    <div class="info-box">
         <h3><span class="emoji">📊</span>Analítica de uso</h3>
         <p>Usamos Firebase Analytics para entender de forma agregada cómo se usa la app:</p>
         <ul>
@@ -160,13 +171,14 @@
 
     <div class="info-box">
         <h3><span class="emoji">💰</span>Publicidad</h3>
-        <p>La versión de Android muestra anuncios mediante Google AdMob: un banner durante el entrenamiento y un anuncio a pantalla completa al terminarlo. AdMob puede recoger:</p>
+        <p>La app muestra anuncios, en Android y en iOS, mediante Google AdMob: un banner durante el entrenamiento y un anuncio a pantalla completa al terminarlo. AdMob puede recoger:</p>
         <ul>
             <li>Identificadores de publicidad del dispositivo</li>
             <li>Ubicación aproximada, deducida de la dirección IP</li>
             <li>Información técnica del dispositivo e interacción con los anuncios</li>
         </ul>
         <p>Google puede usar esa información para mostrar anuncios personalizados o no personalizados según sus propias políticas: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></p>
+        <p>En iOS, la app te pide permiso antes de que AdMob pueda usar el identificador de publicidad de tu dispositivo. Si no lo das, seguirás viendo anuncios, pero sin ese identificador. Puedes cambiarlo cuando quieras en Ajustes → Privacidad y seguridad → Rastreo.</p>
         <p>GymRoutine no tiene suscripciones ni compras dentro de la app: la publicidad es lo que la mantiene.</p>
     </div>
 
@@ -195,6 +207,11 @@
                 <td>Ejecución del servicio</td>
             </tr>
             <tr>
+                <td>Invitaciones de rutinas e identificador de notificaciones</td>
+                <td>Entregar las rutinas que compartes y avisar a quien las recibe</td>
+                <td>Ejecución del servicio</td>
+            </tr>
+            <tr>
                 <td>Analítica y fallos</td>
                 <td>Detectar errores y decidir qué mejorar</td>
                 <td>Interés legítimo</td>
@@ -209,10 +226,11 @@
 
     <h2><span class="emoji">🤝</span>Con quién se comparten</h2>
     <div class="info-box">
-        <p><strong>No vendemos tus datos ni los cedemos a terceros con fines comerciales.</strong> Tus rutinas y entrenamientos son tuyos y no se muestran a otros usuarios: GymRoutine no tiene perfiles públicos, ni comunidad, ni contenido compartido.</p>
+        <p><strong>No vendemos tus datos ni los cedemos a terceros con fines comerciales.</strong> Tus rutinas y entrenamientos son tuyos: GymRoutine no tiene perfiles públicos ni comunidad, y otro usuario solo ve una rutina tuya si tú se la envías.</p>
         <p>Los únicos terceros que intervienen son los proveedores que hacen funcionar la app:</p>
         <ul>
-            <li><strong>Google Firebase</strong> (Authentication, Firestore, Analytics, Crashlytics): almacena y procesa los datos por nuestra cuenta</li>
+            <li><strong>Google Firebase</strong> (Authentication, Firestore, Analytics, Crashlytics, Cloud Messaging): almacena y procesa los datos por nuestra cuenta y entrega las notificaciones</li>
+            <li><strong>Vercel</strong>: aloja el servicio que envía el aviso cuando compartes una rutina</li>
             <li><strong>Google AdMob</strong>: muestra los anuncios y trata los identificadores publicitarios con sus propias finalidades</li>
         </ul>
         <p>Estos servicios pueden procesar datos fuera del Espacio Económico Europeo, amparados por las cláusulas contractuales tipo de la Comisión Europea.</p>
@@ -221,6 +239,7 @@
     <h2><span class="emoji">⏳</span>Cuánto tiempo los guardamos</h2>
     <div class="info-box">
         <p>Mientras tu cuenta exista. Cuando la eliminas, tus datos se borran de nuestros sistemas y no conservamos copias fuera de la infraestructura de Firebase.</p>
+        <p>Las invitaciones de rutinas se borran cuando el destinatario las acepta o las rechaza, o cuando se elimina la cuenta de quien la envió o de quien la recibió. Si el destinatario la acepta, la rutina pasa a ser una copia suya y se conserva en su cuenta aunque tú elimines la tuya.</p>
     </div>
 
     <h2><span class="emoji">🗑️</span>Tus derechos</h2>
@@ -241,7 +260,7 @@
 
     <h2><span class="emoji">🔐</span>Seguridad</h2>
     <div class="info-box">
-        <p>Todas las comunicaciones entre la app y nuestros servidores viajan cifradas mediante HTTPS. El acceso a tus datos en Firestore está restringido por reglas de seguridad a tu propia cuenta: ningún otro usuario puede leerlos ni modificarlos.</p>
+        <p>Todas las comunicaciones entre la app y nuestros servidores viajan cifradas mediante HTTPS. El acceso a tus datos en Firestore está restringido por reglas de seguridad a tu propia cuenta: ningún otro usuario puede leerlos ni modificarlos. La única excepción son las rutinas que envías, que puede ver la persona a la que se las mandas.</p>
     </div>
 
     <h2><span class="emoji">🔄</span>Cambios en esta política</h2>
