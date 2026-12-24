@@ -1,11 +1,13 @@
 package dev.bonygod.gymroutine.notifications
 
 import androidx.compose.runtime.Composable
+import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.suspendCancellableCoroutine
 import platform.Foundation.NSURL
 import platform.Foundation.NSUserDefaults
 import platform.UIKit.UIApplication
 import platform.UIKit.UIApplicationOpenSettingsURLString
+import platform.UIKit.registerForRemoteNotifications
 import platform.UserNotifications.UNAuthorizationOptionAlert
 import platform.UserNotifications.UNAuthorizationOptionSound
 import platform.UserNotifications.UNAuthorizationStatusAuthorized
@@ -76,18 +78,22 @@ actual object RestAlerts {
 
     actual fun openSettings() {
         val url = NSURL.URLWithString(UIApplicationOpenSettingsURLString) ?: return
-        UIApplication.sharedApplication.openURL(url, options = emptyMap<Any?, Any>(), completionHandler = null)
+        UIApplication.sharedApplication().openURL(url, options = emptyMap<Any?, Any?>(), completionHandler = null)
     }
 
     private fun identifierFor(id: Int): String = "$NOTIFICATION_ID_PREFIX$id"
 }
 
+@OptIn(ExperimentalForeignApi::class)
 @Composable
 actual fun rememberNotificationPermissionRequester(onResult: (granted: Boolean) -> Unit): () -> Unit =
     {
         val options = UNAuthorizationOptionAlert or UNAuthorizationOptionSound
         UNUserNotificationCenter.currentNotificationCenter().requestAuthorizationWithOptions(options) { granted, _ ->
             dispatch_async(dispatch_get_main_queue()) {
+                if (granted) {
+                    UIApplication.sharedApplication().registerForRemoteNotifications()
+                }
                 onResult(granted)
             }
         }

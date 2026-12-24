@@ -72,6 +72,8 @@ kotlin {
 
             // Date & Time
             implementation(libs.kotlinx.datetime)
+
+            implementation(libs.ktor.client.core)
         }
 
         androidMain.dependencies {
@@ -85,6 +87,7 @@ kotlin {
             // Firebase
             implementation(project.dependencies.platform(libs.firebase.bom))
             implementation(libs.firebase.auth)
+            implementation(libs.firebase.messaging)
 
             // Sign In with Google
             implementation(libs.androidx.credentials)
@@ -94,6 +97,12 @@ kotlin {
 
             // AdMob
             implementation(libs.play.services.ads)
+
+            implementation(libs.ktor.client.okhttp)
+        }
+
+        iosMain.dependencies {
+            implementation(libs.ktor.client.darwin)
         }
     }
 }

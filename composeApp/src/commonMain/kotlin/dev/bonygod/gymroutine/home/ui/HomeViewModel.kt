@@ -3,6 +3,7 @@ package dev.bonygod.gymroutine.home.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.bonygod.gymroutine.auth.domain.usecase.GetCurrentUserUseCase
+import dev.bonygod.gymroutine.auth.domain.usecase.SavePushTokenUseCase
 import dev.bonygod.gymroutine.core.navigation.Navigator
 import dev.bonygod.gymroutine.core.navigation.Routes
 import dev.bonygod.gymroutine.core.utils.toSpanishAbbr
@@ -38,6 +39,7 @@ class HomeViewModel(
     private val getCurrentUser: GetCurrentUserUseCase,
     private val observeRoutines: ObserveRoutinesUseCase,
     private val observeWorkoutLogs: ObserveWorkoutLogsUseCase,
+    private val savePushToken: SavePushTokenUseCase,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(HomeState())
@@ -47,6 +49,7 @@ class HomeViewModel(
     val effect: SharedFlow<HomeEffect> = _effect.asSharedFlow()
 
     init {
+        viewModelScope.launch { savePushToken() }
         viewModelScope.launch {
             getCurrentUser()
                 .onSuccess { user ->

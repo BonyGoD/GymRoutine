@@ -13,6 +13,8 @@ class Navigator {
 
     var currentTab = mutableStateOf(BottomTab.Home)
 
+    private var pendingTab: BottomTab? = null
+
     fun navigateTo(route: Routes) {
         logNavigation(route)
         _backStack.add(route)
@@ -35,9 +37,17 @@ class Navigator {
         _backStack.clear()
         logNavigation(route)
         _backStack.add(route)
-        if (route is Routes.Login || route is Routes.Main) {
+        if (route is Routes.Main) {
+            currentTab.value = pendingTab ?: BottomTab.Home
+            pendingTab = null
+        } else if (route is Routes.Login) {
             currentTab.value = BottomTab.Home
         }
+    }
+
+    fun openTab(tab: BottomTab) {
+        currentTab.value = tab
+        pendingTab = tab.takeIf { _backStack.none { it is Routes.Main } }
     }
 
     /**

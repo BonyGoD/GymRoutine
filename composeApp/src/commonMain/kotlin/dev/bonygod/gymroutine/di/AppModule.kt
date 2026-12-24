@@ -13,6 +13,7 @@ import dev.bonygod.gymroutine.auth.domain.usecase.LogoutUseCase
 import dev.bonygod.gymroutine.auth.domain.usecase.MarkTutorialSeenUseCase
 import dev.bonygod.gymroutine.auth.domain.usecase.RegisterUseCase
 import dev.bonygod.gymroutine.auth.domain.usecase.ResolveSessionUseCase
+import dev.bonygod.gymroutine.auth.domain.usecase.SavePushTokenUseCase
 import dev.bonygod.gymroutine.auth.domain.usecase.SendPasswordResetUseCase
 import dev.bonygod.gymroutine.auth.domain.usecase.UpdateUserNameUseCase
 import dev.bonygod.gymroutine.auth.domain.usecase.UpdateUserProfileUseCase
@@ -36,6 +37,15 @@ import dev.bonygod.gymroutine.routines.domain.usecase.GetRoutinesUseCase
 import dev.bonygod.gymroutine.routines.domain.usecase.ObserveRoutinesUseCase
 import dev.bonygod.gymroutine.routines.domain.usecase.UpdateRoutineUseCase
 import dev.bonygod.gymroutine.routines.ui.RoutinesViewModel
+import dev.bonygod.gymroutine.sharing.data.datasource.RoutineShareRemoteDataSource
+import dev.bonygod.gymroutine.sharing.data.datasource.RoutineShareRemoteDataSourceImpl
+import dev.bonygod.gymroutine.sharing.data.remote.ShareApi
+import dev.bonygod.gymroutine.sharing.data.repository.RoutineShareRepositoryImpl
+import dev.bonygod.gymroutine.sharing.domain.repository.RoutineShareRepository
+import dev.bonygod.gymroutine.sharing.domain.usecase.AcceptRoutineInviteUseCase
+import dev.bonygod.gymroutine.sharing.domain.usecase.DeclineRoutineInviteUseCase
+import dev.bonygod.gymroutine.sharing.domain.usecase.ObserveIncomingInvitesUseCase
+import dev.bonygod.gymroutine.sharing.domain.usecase.SendRoutineInviteUseCase
 import dev.bonygod.gymroutine.tutorial.ui.TutorialViewModel
 import dev.bonygod.gymroutine.workout.data.datasource.WorkoutLogRemoteDataSource
 import dev.bonygod.gymroutine.workout.data.datasource.WorkoutLogRemoteDataSourceImpl
@@ -54,6 +64,9 @@ import dev.bonygod.gymroutine.workout.ui.WorkoutViewModel
 import dev.gitlive.firebase.Firebase
 import dev.gitlive.firebase.auth.auth
 import dev.gitlive.firebase.firestore.firestore
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import org.koin.core.KoinApplication
 import org.koin.core.context.startKoin
 import org.koin.core.module.dsl.viewModel
@@ -64,6 +77,7 @@ val appModule = module {
     // Firebase
     single { Firebase.auth }
     single { Firebase.firestore }
+    single(named("appScope")) { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
 
     // Navigation
     single { Navigator() }
@@ -88,6 +102,7 @@ val appModule = module {
     factory { ResolveSessionUseCase(get()) }
     factory { MarkTutorialSeenUseCase(get()) }
     factory { DeleteAccountUseCase(get()) }
+    factory { SavePushTokenUseCase(get()) }
 
     // Routines data layer
     single<RoutineRemoteDataSource> { RoutineRemoteDataSourceImpl(get()) }
@@ -99,6 +114,15 @@ val appModule = module {
     factory { CreateRoutineUseCase(get()) }
     factory { UpdateRoutineUseCase(get()) }
     factory { DeleteRoutineUseCase(get()) }
+
+    single<RoutineShareRemoteDataSource> { RoutineShareRemoteDataSourceImpl(get(), get()) }
+    single<RoutineShareRepository> { RoutineShareRepositoryImpl(get(), get(), get(named("appScope"))) }
+
+    single { ShareApi(get()) }
+    factory { SendRoutineInviteUseCase(get()) }
+    factory { ObserveIncomingInvitesUseCase(get()) }
+    factory { AcceptRoutineInviteUseCase(get()) }
+    factory { DeclineRoutineInviteUseCase(get()) }
 
     // Evolution use cases
     factory { GetExerciseEvolutionsUseCase(get()) }
@@ -125,12 +149,12 @@ val appModule = module {
     viewModel { AuthViewModel(get(), get(), get(), get(), get()) }
     viewModel { SplashViewModel(get(), get()) }
     viewModel { CompleteProfileViewModel(get(), get()) }
-    viewModel { HomeViewModel(get(), get(), get(), get()) }
+    viewModel { HomeViewModel(get(), get(), get(), get(), get()) }
     viewModel { HistoryViewModel(get(), get()) }
     viewModel { EvolutionViewModel(get(), get(), get()) }
-    viewModel { ProfileViewModel(get(), get(), get(), get(), get(), get(), get(), get()) }
-    viewModel { RoutinesViewModel(get(), get(), get(), get(), get(), get()) }
-    viewModel { WorkoutViewModel(get(), get(), get(), get(), get(), get(), get(), get()) }
+    viewModel { ProfileViewModel(get(), get(), get(), get(), get(), get(), get(), get(), get()) }
+    viewModel { RoutinesViewModel(get(), get(), get(), get(), get(), get(), get(), get(), get(), get()) }
+    viewModel { WorkoutViewModel(get(), get(), get(), get(), get(), get(), get(), get(), get()) }
     viewModel { TutorialViewModel(get(), get(), get()) }
 }
 

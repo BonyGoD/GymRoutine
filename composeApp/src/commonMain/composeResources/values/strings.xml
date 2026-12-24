@@ -17,7 +17,7 @@
     <string name="login_screen_forgot_password">Forgot your password?</string>
     <string name="login_screen_login_button">Sign in</string>
     <string name="login_screen_or_login_with">Or sign in with</string>
-    <string name="login_screen_no_account">Don\'t have an account?</string>
+    <string name="login_screen_no_account">Don't have an account?</string>
     <string name="login_screen_register_link">Sign up</string>
     <string name="login_screen_google_access">Continue with Google</string>
     <string name="login_screen_apple_signin">Continue with Apple</string>
@@ -45,10 +45,10 @@
     <!-- Forgot password screen -->
     <string name="forgot_password_screen_topbar_title">Reset password</string>
     <string name="forgot_password_screen_title">Forgot your password?</string>
-    <string name="forgot_password_screen_subtitle">Enter your email and we\'ll send you a reset link.</string>
+    <string name="forgot_password_screen_subtitle">Enter your email and we'll send you a reset link.</string>
     <string name="forgot_password_screen_send_button">Send link</string>
     <string name="forgot_password_screen_dialog_title">Email sent</string>
-    <string name="forgot_password_screen_dialog_message">Check your inbox for the reset link. If you can\'t find it, look in your spam or junk folder.</string>
+    <string name="forgot_password_screen_dialog_message">Check your inbox for the reset link. If you can't find it, look in your spam or junk folder.</string>
 
     <!-- Validation errors -->
     <string name="error_invalid_email">Enter a valid email address</string>
@@ -104,6 +104,20 @@
     <string name="routines_screen_create_custom">Create Custom Routine</string>
     <string name="routines_screen_exercise_count_other">%1$d exercises</string>
     <string name="routines_screen_start">Start</string>
+    <string name="routines_screen_share_description">Share</string>
+    <string name="routines_screen_share_title">Share routine</string>
+    <string name="routines_screen_share_send">Send</string>
+    <string name="routines_screen_share_cancel">Cancel</string>
+    <string name="routines_screen_share_sent">Invitation sent</string>
+    <string name="routines_screen_share_error_invalid_email">Enter a valid email address</string>
+    <string name="routines_screen_share_error_own_email">You can't share a routine with yourself</string>
+    <string name="routines_screen_share_error_network">Network error. Check your connection</string>
+    <string name="routines_screen_share_error_generic">Something went wrong. Try again</string>
+    <string name="routines_screen_invite_title">%1$s shared \"%2$s\" with you</string>
+    <string name="routines_screen_invite_unknown_sender">Someone</string>
+    <string name="routines_screen_invite_accept">Accept</string>
+    <string name="routines_screen_invite_decline">Decline</string>
+    <string name="routines_screen_invite_added">Routine added</string>
 
     <!-- Add routine screen -->
     <string name="add_routine_screen_title_new">New Routine</string>
@@ -196,12 +210,12 @@
     <string name="profile_screen_save_button">Save</string>
     <string name="profile_screen_delete_account">Delete account</string>
     <string name="profile_screen_delete_account_title">Delete your account?</string>
-    <string name="profile_screen_delete_account_message">Your account, your routines and your whole workout history will be deleted. This can\'t be undone.</string>
+    <string name="profile_screen_delete_account_message">Your account, your routines and your whole workout history will be deleted. This can't be undone.</string>
     <string name="profile_screen_delete_account_confirm">Delete</string>
     <string name="profile_screen_relogin_title">Sign in again</string>
     <string name="profile_screen_relogin_message">For security, you need to have signed in recently to delete your account. Sign out, sign back in and try again.</string>
-    <string name="profile_screen_rest_alerts">Rest alerts</string>
-    <string name="profile_screen_rest_alerts_hint">Get notified when each rest ends, also on your band or watch</string>
+    <string name="profile_screen_rest_alerts">Notifications</string>
+    <string name="profile_screen_rest_alerts_hint">Rest alerts and routines shared with you</string>
     <string name="profile_screen_rest_alerts_on">On</string>
     <string name="profile_screen_rest_alerts_off">Off</string>
     <string name="profile_screen_rest_alerts_denied">Alerts are off. Turn them on in your system settings, under GymRoutine notifications.</string>
@@ -212,13 +226,13 @@
     <string name="tutorial_welcome_title">Welcome to GymRoutine!</string>
     <string name="tutorial_welcome_description">Take a one-minute tour of everything you can do. You can skip it anytime.</string>
     <string name="tutorial_home_title">Your day at a glance</string>
-    <string name="tutorial_home_description">Home shows today\'s routine, your weekly calendar, estimated calories, consistency and records. If you missed a workout, it offers to catch up.</string>
+    <string name="tutorial_home_description">Home shows today's routine, your weekly calendar, estimated calories, consistency and records. If you missed a workout, it offers to catch up.</string>
     <string name="tutorial_routines_title">Build your routines</string>
-    <string name="tutorial_routines_description">Create routines with exercises, sets, reps, weight and rest, and choose which weekdays they\'re on.</string>
+    <string name="tutorial_routines_description">Create routines with exercises, sets, reps, weight and rest, and choose which weekdays they're on.</string>
     <string name="tutorial_workout_title">Train step by step</string>
-    <string name="tutorial_workout_description">During a workout, tick off each set, use the rest timer and update the weight. If you can\'t do an exercise one day, skip it.</string>
+    <string name="tutorial_workout_description">During a workout, tick off each set, use the rest timer and update the weight. If you can't do an exercise one day, skip it.</string>
     <string name="tutorial_history_title">Your history</string>
-    <string name="tutorial_history_description">See every workout you\'ve completed, day by day.</string>
+    <string name="tutorial_history_description">See every workout you've completed, day by day.</string>
     <string name="tutorial_evolution_title">Track your progress</string>
     <string name="tutorial_evolution_description">Follow in charts how the weight and reps of each exercise evolve.</string>
     <string name="tutorial_profile_title">Your profile</string>

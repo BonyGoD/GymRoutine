@@ -5,6 +5,7 @@ import dev.bonygod.admob.kmp.AdMobKMP
 import dev.bonygod.admob.kmp.config.AdMobConfig
 import dev.bonygod.admob.kmp.initializeAds
 import dev.bonygod.gymroutine.di.initKoin
+import dev.bonygod.gymroutine.notifications.PushNotifications
 import dev.bonygod.gymroutine.notifications.RestAlerts
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
@@ -15,6 +16,7 @@ class GymRoutineApp : Application() {
         super.onCreate()
         initPlatform(this)
         RestAlerts.initialize()
+        PushNotifications.initialize()
         initKoin {
             androidLogger(Level.DEBUG)
             androidContext(this@GymRoutineApp)

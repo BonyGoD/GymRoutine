@@ -40,4 +40,8 @@ interface AuthRemoteDataSource {
     suspend fun hasRecentLogin(): Boolean
 
     suspend fun deleteAccount()
+
+    suspend fun savePushToken(token: String)
+
+    suspend fun removePushToken(token: String)
 }

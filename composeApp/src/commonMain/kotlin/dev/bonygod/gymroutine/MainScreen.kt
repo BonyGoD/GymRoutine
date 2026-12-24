@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -32,12 +33,14 @@ import dev.bonygod.gymroutine.tutorial.ui.TutorialViewModel
 import dev.bonygod.gymroutine.tutorial.ui.screens.TutorialOverlay
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
+import kotlin.time.Clock
 
 @Composable
 fun MainScreen(
     userId: String = "",
     navigator: Navigator = koinInject(),
-    tutorialViewModel: TutorialViewModel = koinViewModel(key = "tutorial_$userId"),
+    sessionKey: String = rememberSaveable { "${userId}_${Clock.System.now().toEpochMilliseconds()}" },
+    tutorialViewModel: TutorialViewModel = koinViewModel(key = "tutorial_$sessionKey"),
 ) {
     var selectedTab by navigator.currentTab
     val colorScheme = MaterialTheme.colorScheme
@@ -85,11 +88,11 @@ fun MainScreen(
         ) { innerPadding ->
             Box(modifier = Modifier.fillMaxSize().padding(bottom = innerPadding.calculateBottomPadding())) {
                 when (selectedTab) {
-                    BottomTab.Home -> HomeScreen(vmKey = "home_$userId")
-                    BottomTab.Routines -> RoutinesScreen(vmKey = "routines_$userId")
-                    BottomTab.History -> HistoryScreen(vmKey = "history_$userId")
-                    BottomTab.Evolution -> EvolutionScreen(vmKey = "evolution_$userId")
-                    BottomTab.Profile -> ProfileScreen(vmKey = "profile_$userId")
+                    BottomTab.Home -> HomeScreen(vmKey = "home_$sessionKey")
+                    BottomTab.Routines -> RoutinesScreen(vmKey = "routines_$sessionKey")
+                    BottomTab.History -> HistoryScreen(vmKey = "history_$sessionKey")
+                    BottomTab.Evolution -> EvolutionScreen(vmKey = "evolution_$sessionKey")
+                    BottomTab.Profile -> ProfileScreen(vmKey = "profile_$sessionKey")
                 }
             }
         }

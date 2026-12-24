@@ -3,6 +3,7 @@ package dev.bonygod.gymroutine
 import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.os.Build
+import java.util.Locale
 
 internal lateinit var appContext: Context
     private set
@@ -15,6 +16,11 @@ class AndroidPlatform : Platform {
         get() = appContext.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
 
     override val adsEnabled: Boolean = true
+
+    override val os: String = "android"
+
+    override val language: String
+        get() = normalizeLanguage(Locale.getDefault().language)
 }
 
 actual fun getPlatform(): Platform = AndroidPlatform()

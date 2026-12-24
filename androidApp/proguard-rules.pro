@@ -73,4 +73,11 @@
 # verdad; entonces se puede acotar.
 -keep class dev.bonygod.signin.kmp.** { *; }
 
+-dontwarn io.ktor.**
+-dontwarn okhttp3.**
+-dontwarn okio.**
+-dontwarn org.conscrypt.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.openjsse.**
+
 -repackageclasses

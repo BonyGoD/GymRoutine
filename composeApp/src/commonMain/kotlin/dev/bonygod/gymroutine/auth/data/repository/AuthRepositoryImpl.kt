@@ -90,6 +90,15 @@ class AuthRepositoryImpl(
             .mapError()
             .onSuccess { CrashlyticsKMP.reporter.setUserId(null) }
 
+    override suspend fun savePushToken(token: String): Result<Unit> =
+        runCatching { dataSource.savePushToken(token) }
+            .reportFailure("AuthRepository.savePushToken")
+            .mapError()
+
+    override suspend fun removePushToken(token: String): Result<Unit> =
+        runCatching { dataSource.removePushToken(token) }
+            .mapError()
+
     private fun <T> Result<T>.mapError(): Result<T> = recoverCatching { throwable ->
         throw when (throwable) {
             is Exception -> throwable.toAuthError()
