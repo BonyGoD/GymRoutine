@@ -50,7 +50,8 @@ class GymRoutineMessagingService : FirebaseMessagingService(), KoinComponent {
         val pendingIntent = PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_IMMUTABLE)
 
         val builder = NotificationCompat.Builder(this, PushNotifications.CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_stat_share)
+            .setSmallIcon(R.drawable.ic_stat_gymroutine)
+            .setColor(ContextCompat.getColor(this, R.color.notification_accent))
             .setContentTitle(notification.title)
             .setContentText(notification.body)
             .setAutoCancel(true)
