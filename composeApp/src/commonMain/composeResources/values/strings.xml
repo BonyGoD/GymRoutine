@@ -152,6 +152,7 @@
     <string name="workout_screen_timer_start">Start</string>
     <string name="workout_screen_skip_exercise">Skip</string>
     <string name="workout_screen_unskip_exercise">Undo skip</string>
+    <string name="rest_alert_title">Rest over</string>
 
     <!-- History screen -->
     <string name="history_screen_title">History</string>
@@ -199,6 +200,11 @@
     <string name="profile_screen_delete_account_confirm">Delete</string>
     <string name="profile_screen_relogin_title">Sign in again</string>
     <string name="profile_screen_relogin_message">For security, you need to have signed in recently to delete your account. Sign out, sign back in and try again.</string>
+    <string name="profile_screen_rest_alerts">Rest alerts</string>
+    <string name="profile_screen_rest_alerts_hint">Get notified when each rest ends, also on your band or watch</string>
+    <string name="profile_screen_rest_alerts_on">On</string>
+    <string name="profile_screen_rest_alerts_off">Off</string>
+    <string name="profile_screen_rest_alerts_denied">Alerts are off. Turn them on in your system settings, under GymRoutine notifications.</string>
 
     <string name="tutorial_skip">Skip</string>
     <string name="tutorial_next">Next</string>

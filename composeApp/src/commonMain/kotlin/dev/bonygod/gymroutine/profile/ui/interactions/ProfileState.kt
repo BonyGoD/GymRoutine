@@ -29,6 +29,7 @@ data class ProfileState(
     val showDeleteAccountConfirm: Boolean = false,
     val showReloginRequired: Boolean = false,
     val isDeletingAccount: Boolean = false,
+    val restAlertsEnabled: Boolean = false,
 ) {
     fun setUser(name: String, email: String) = copy(userName = name, userEmail = email, isLoading = false)
     fun setStats(total: Int, records: Int, streak: Int) = copy(
@@ -77,4 +78,6 @@ data class ProfileState(
     fun showReloginRequired() = copy(showReloginRequired = true, showDeleteAccountConfirm = false, isDeletingAccount = false)
 
     fun dismissReloginRequired() = copy(showReloginRequired = false)
+
+    fun setRestAlertsEnabled(enabled: Boolean) = copy(restAlertsEnabled = enabled)
 }

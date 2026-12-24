@@ -17,4 +17,6 @@ sealed class ProfileEvent {
     data object OnConfirmDeleteAccount : ProfileEvent()
     data object OnDismissRelogin : ProfileEvent()
     data object OnReloginClick : ProfileEvent()
+    data object OnRestAlertsRefresh : ProfileEvent()
+    data class OnRestAlertsPermissionResult(val granted: Boolean) : ProfileEvent()
 }

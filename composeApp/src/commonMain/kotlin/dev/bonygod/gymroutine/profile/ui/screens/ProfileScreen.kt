@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.Height
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Logout
 import androidx.compose.material.icons.filled.MonitorWeight
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.AlertDialog
@@ -61,10 +62,13 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.bonygod.gymroutine.core.config.DEVELOPER_EMAIL
 import dev.bonygod.gymroutine.core.theme.GoldIcon
 import dev.bonygod.gymroutine.core.theme.OrangeIcon
 import dev.bonygod.gymroutine.core.ui.components.ProfileWheelColumn
+import dev.bonygod.gymroutine.notifications.RestAlerts
+import dev.bonygod.gymroutine.notifications.rememberNotificationPermissionRequester
 import dev.bonygod.gymroutine.profile.ui.ProfileViewModel
 import dev.bonygod.gymroutine.profile.ui.interactions.ProfileEffect
 import dev.bonygod.gymroutine.profile.ui.interactions.ProfileEvent
@@ -88,6 +92,10 @@ import gymroutine.composeapp.generated.resources.profile_screen_personal_data_ti
 import gymroutine.composeapp.generated.resources.profile_screen_personal_records
 import gymroutine.composeapp.generated.resources.profile_screen_relogin_message
 import gymroutine.composeapp.generated.resources.profile_screen_relogin_title
+import gymroutine.composeapp.generated.resources.profile_screen_rest_alerts
+import gymroutine.composeapp.generated.resources.profile_screen_rest_alerts_hint
+import gymroutine.composeapp.generated.resources.profile_screen_rest_alerts_off
+import gymroutine.composeapp.generated.resources.profile_screen_rest_alerts_on
 import gymroutine.composeapp.generated.resources.profile_screen_save_button
 import gymroutine.composeapp.generated.resources.profile_screen_streak_days
 import gymroutine.composeapp.generated.resources.profile_screen_total_workouts
@@ -118,6 +126,9 @@ fun ProfileScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val editSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val nameSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val requestRestAlertsPermission = rememberNotificationPermissionRequester { granted ->
+        viewModel.onEvent(ProfileEvent.OnRestAlertsPermissionResult(granted))
+    }
 
     LaunchedEffect(Unit) {
         viewModel.effect.collect { effect ->
@@ -125,6 +136,11 @@ fun ProfileScreen(
                 is ProfileEffect.ShowError -> snackbarHostState.showSnackbar(effect.message)
             }
         }
+    }
+
+    LifecycleResumeEffect(Unit) {
+        viewModel.onEvent(ProfileEvent.OnRestAlertsRefresh)
+        onPauseOrDispose { }
     }
 
     val defaultUserName = stringResource(Res.string.profile_screen_default_user_name)
@@ -148,6 +164,10 @@ fun ProfileScreen(
     val reloginTitle = stringResource(Res.string.profile_screen_relogin_title)
     val reloginMessage = stringResource(Res.string.profile_screen_relogin_message)
     val cancelText = stringResource(Res.string.add_routine_action_cancel)
+    val restAlertsLabel = stringResource(Res.string.profile_screen_rest_alerts)
+    val restAlertsHint = stringResource(Res.string.profile_screen_rest_alerts_hint)
+    val restAlertsOnText = stringResource(Res.string.profile_screen_rest_alerts_on)
+    val restAlertsOffText = stringResource(Res.string.profile_screen_rest_alerts_off)
     val ageValue = if (state.age.isBlank()) valuePlaceholder else "${state.age} $yearsUnit"
     val heightValue = if (state.height.isBlank()) valuePlaceholder else "${state.height} $cmUnit"
     val weightValue = if (state.weight.isBlank()) valuePlaceholder else "${state.weight} $kgUnit"
@@ -330,6 +350,24 @@ fun ProfileScreen(
                         value = weightValue,
                     )
                 }
+
+                Spacer(Modifier.height(32.dp))
+
+                RestAlertsRow(
+                    enabled = state.restAlertsEnabled,
+                    label = restAlertsLabel,
+                    hint = restAlertsHint,
+                    statusOn = restAlertsOnText,
+                    statusOff = restAlertsOffText,
+                    onClick = {
+                        if (!state.restAlertsEnabled && !RestAlerts.wasPermissionRequested()) {
+                            RestAlerts.markPermissionRequested()
+                            requestRestAlertsPermission()
+                        } else {
+                            RestAlerts.openSettings()
+                        }
+                    },
+                )
 
                 Spacer(Modifier.height(40.dp))
 
@@ -690,6 +728,67 @@ private fun EditProfileDataSheet(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun RestAlertsRow(
+    enabled: Boolean,
+    label: String,
+    hint: String,
+    statusOn: String,
+    statusOff: String,
+    onClick: () -> Unit,
+) {
+    val colorScheme = MaterialTheme.colorScheme
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .background(colorScheme.surface)
+            .border(1.dp, colorScheme.outline.copy(alpha = 0.15f), RoundedCornerShape(20.dp))
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onClick,
+            )
+            .padding(horizontal = 20.dp, vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .clip(CircleShape)
+                .background(colorScheme.primary.copy(alpha = 0.12f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                Icons.Default.Notifications,
+                contentDescription = null,
+                tint = colorScheme.primary,
+                modifier = Modifier.size(20.dp),
+            )
+        }
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = label,
+                color = colorScheme.onSurfaceVariant,
+                fontSize = 15.sp,
+            )
+            Text(
+                text = hint,
+                color = colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                fontSize = 12.sp,
+            )
+        }
+        Text(
+            text = if (enabled) statusOn else statusOff,
+            color = if (enabled) colorScheme.primary else colorScheme.onSurfaceVariant,
+            fontSize = 15.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = (-0.3).sp,
+        )
     }
 }
 

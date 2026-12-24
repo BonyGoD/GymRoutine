@@ -10,12 +10,15 @@ import dev.bonygod.gymroutine.auth.domain.usecase.UpdateUserNameUseCase
 import dev.bonygod.gymroutine.auth.domain.usecase.UpdateUserProfileUseCase
 import dev.bonygod.gymroutine.core.navigation.Navigator
 import dev.bonygod.gymroutine.core.navigation.Routes
+import dev.bonygod.gymroutine.notifications.RestAlerts
 import dev.bonygod.gymroutine.profile.ui.interactions.ProfileEffect
 import dev.bonygod.gymroutine.profile.ui.interactions.ProfileEvent
 import dev.bonygod.gymroutine.profile.ui.interactions.ProfileState
 import dev.bonygod.gymroutine.routines.domain.usecase.ObserveRoutinesUseCase
 import dev.bonygod.gymroutine.workout.domain.model.WorkoutLog
 import dev.bonygod.gymroutine.workout.domain.usecase.ObserveWorkoutLogsUseCase
+import gymroutine.composeapp.generated.resources.Res
+import gymroutine.composeapp.generated.resources.profile_screen_rest_alerts_denied
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -28,6 +31,7 @@ import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.minus
 import kotlinx.datetime.toLocalDateTime
+import org.jetbrains.compose.resources.getString
 import kotlin.time.Clock
 
 class ProfileViewModel(
@@ -74,6 +78,23 @@ class ProfileViewModel(
                 setState { dismissReloginRequired() }
                 performLogout()
             }
+            is ProfileEvent.OnRestAlertsRefresh -> refreshRestAlerts()
+            is ProfileEvent.OnRestAlertsPermissionResult -> onRestAlertsPermissionResult(event.granted)
+        }
+    }
+
+    private fun refreshRestAlerts() {
+        viewModelScope.launch {
+            val enabled = RestAlerts.isEnabled()
+            setState { setRestAlertsEnabled(enabled) }
+        }
+    }
+
+    private fun onRestAlertsPermissionResult(granted: Boolean) {
+        setState { setRestAlertsEnabled(granted) }
+        if (granted) return
+        viewModelScope.launch {
+            _effect.emit(ProfileEffect.ShowError(getString(Res.string.profile_screen_rest_alerts_denied)))
         }
     }
 
