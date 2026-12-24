@@ -1,5 +1,8 @@
 package dev.bonygod.gymroutine
 
+import platform.Foundation.NSLocale
+import platform.Foundation.currentLocale
+import platform.Foundation.languageCode
 import platform.UIKit.UIDevice
 import kotlin.experimental.ExperimentalNativeApi
 
@@ -12,6 +15,11 @@ class IOSPlatform : Platform {
         get() = kotlin.native.Platform.isDebugBinary
 
     override val adsEnabled: Boolean = true
+
+    override val os: String = "ios"
+
+    override val language: String
+        get() = normalizeLanguage(NSLocale.currentLocale.languageCode)
 }
 
 actual fun getPlatform(): Platform = IOSPlatform()

@@ -104,6 +104,20 @@
     <string name="routines_screen_create_custom">Crear rutina personalitzada</string>
     <string name="routines_screen_exercise_count_other">%1$d exercicis</string>
     <string name="routines_screen_start">Començar</string>
+    <string name="routines_screen_share_description">Compartir</string>
+    <string name="routines_screen_share_title">Compartir rutina</string>
+    <string name="routines_screen_share_send">Enviar</string>
+    <string name="routines_screen_share_cancel">Cancel·lar</string>
+    <string name="routines_screen_share_sent">Invitació enviada</string>
+    <string name="routines_screen_share_error_invalid_email">Introdueix un correu electrònic vàlid</string>
+    <string name="routines_screen_share_error_own_email">No pots compartir una rutina amb tu mateix</string>
+    <string name="routines_screen_share_error_network">Error de xarxa. Comprova la connexió</string>
+    <string name="routines_screen_share_error_generic">Alguna cosa ha anat malament. Torna-ho a provar</string>
+    <string name="routines_screen_invite_title">%1$s t\'ha compartit «%2$s»</string>
+    <string name="routines_screen_invite_unknown_sender">Algú</string>
+    <string name="routines_screen_invite_accept">Acceptar</string>
+    <string name="routines_screen_invite_decline">Rebutjar</string>
+    <string name="routines_screen_invite_added">Rutina afegida</string>
 
     <!-- Add routine screen -->
     <string name="add_routine_screen_title_new">Nova rutina</string>
@@ -200,10 +214,10 @@
     <string name="profile_screen_delete_account_confirm">Elimina</string>
     <string name="profile_screen_relogin_title">Torna a iniciar sessió</string>
     <string name="profile_screen_relogin_message">Per seguretat, per eliminar el compte has d\'haver iniciat sessió fa poc. Tanca la sessió, torna a entrar i repeteix l\'esborrat.</string>
-    <string name="profile_screen_rest_alerts">Avisos de descans</string>
-    <string name="profile_screen_rest_alerts_hint">T\'avisa en acabar cada descans, també a la polsera o el rellotge</string>
-    <string name="profile_screen_rest_alerts_on">Activats</string>
-    <string name="profile_screen_rest_alerts_off">Desactivats</string>
+    <string name="profile_screen_rest_alerts">Notificacions</string>
+    <string name="profile_screen_rest_alerts_hint">Final de descans i rutines que et comparteixin</string>
+    <string name="profile_screen_rest_alerts_on">Activades</string>
+    <string name="profile_screen_rest_alerts_off">Desactivades</string>
     <string name="profile_screen_rest_alerts_denied">Els avisos estan desactivats. Activa\'ls als ajustos del sistema, a les notificacions de GymRoutine.</string>
 
     <string name="tutorial_skip">Omet</string>

@@ -45,4 +45,8 @@ interface AuthRepository {
     suspend fun hasRecentLogin(): Result<Boolean>
 
     suspend fun deleteAccount(): Result<Unit>
+
+    suspend fun savePushToken(token: String): Result<Unit>
+
+    suspend fun removePushToken(token: String): Result<Unit>
 }

@@ -3,6 +3,7 @@ package dev.bonygod.gymroutine.workout.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.bonygod.gymroutine.auth.domain.usecase.GetCurrentUserUseCase
+import dev.bonygod.gymroutine.auth.domain.usecase.SavePushTokenUseCase
 import dev.bonygod.gymroutine.core.crashlytics.reportFailure
 import dev.bonygod.gymroutine.core.navigation.BottomTab
 import dev.bonygod.gymroutine.core.navigation.Navigator
@@ -48,6 +49,7 @@ class WorkoutViewModel(
     private val getWorkoutSession: GetWorkoutSessionUseCase,
     private val saveWorkoutSession: SaveWorkoutSessionUseCase,
     private val clearWorkoutSession: ClearWorkoutSessionUseCase,
+    private val savePushToken: SavePushTokenUseCase,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(WorkoutState())
@@ -104,6 +106,7 @@ class WorkoutViewModel(
 
     private fun onNotificationPermissionResult(granted: Boolean) {
         if (!granted) return
+        viewModelScope.launch { savePushToken() }
         val state = _state.value
         viewModelScope.launch {
             val title = getString(Res.string.rest_alert_title)

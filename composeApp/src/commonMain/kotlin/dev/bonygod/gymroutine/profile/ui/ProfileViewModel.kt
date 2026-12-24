@@ -6,6 +6,7 @@ import dev.bonygod.gymroutine.auth.domain.error.AuthError
 import dev.bonygod.gymroutine.auth.domain.usecase.DeleteAccountUseCase
 import dev.bonygod.gymroutine.auth.domain.usecase.GetCurrentUserUseCase
 import dev.bonygod.gymroutine.auth.domain.usecase.LogoutUseCase
+import dev.bonygod.gymroutine.auth.domain.usecase.SavePushTokenUseCase
 import dev.bonygod.gymroutine.auth.domain.usecase.UpdateUserNameUseCase
 import dev.bonygod.gymroutine.auth.domain.usecase.UpdateUserProfileUseCase
 import dev.bonygod.gymroutine.core.navigation.Navigator
@@ -43,6 +44,7 @@ class ProfileViewModel(
     private val updateUserProfile: UpdateUserProfileUseCase,
     private val updateUserName: UpdateUserNameUseCase,
     private val deleteAccountUseCase: DeleteAccountUseCase,
+    private val savePushToken: SavePushTokenUseCase,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(ProfileState())
@@ -92,7 +94,10 @@ class ProfileViewModel(
 
     private fun onRestAlertsPermissionResult(granted: Boolean) {
         setState { setRestAlertsEnabled(granted) }
-        if (granted) return
+        if (granted) {
+            viewModelScope.launch { savePushToken() }
+            return
+        }
         viewModelScope.launch {
             _effect.emit(ProfileEffect.ShowError(getString(Res.string.profile_screen_rest_alerts_denied)))
         }

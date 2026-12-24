@@ -3,4 +3,5 @@
     <string name="rest_alerts_channel_finished_name">Rest finished</string>
     <string name="rest_alerts_ongoing_title">Rest timer</string>
     <string name="rest_alerts_ongoing_text">Rest · %1$s</string>
+    <string name="shared_routines_channel_name">Shared routines</string>
 </resources>

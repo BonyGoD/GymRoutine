@@ -104,6 +104,20 @@
     <string name="routines_screen_create_custom">Create Custom Routine</string>
     <string name="routines_screen_exercise_count_other">%1$d exercises</string>
     <string name="routines_screen_start">Start</string>
+    <string name="routines_screen_share_description">Share</string>
+    <string name="routines_screen_share_title">Share routine</string>
+    <string name="routines_screen_share_send">Send</string>
+    <string name="routines_screen_share_cancel">Cancel</string>
+    <string name="routines_screen_share_sent">Invitation sent</string>
+    <string name="routines_screen_share_error_invalid_email">Enter a valid email address</string>
+    <string name="routines_screen_share_error_own_email">You can\'t share a routine with yourself</string>
+    <string name="routines_screen_share_error_network">Network error. Check your connection</string>
+    <string name="routines_screen_share_error_generic">Something went wrong. Try again</string>
+    <string name="routines_screen_invite_title">%1$s shared \"%2$s\" with you</string>
+    <string name="routines_screen_invite_unknown_sender">Someone</string>
+    <string name="routines_screen_invite_accept">Accept</string>
+    <string name="routines_screen_invite_decline">Decline</string>
+    <string name="routines_screen_invite_added">Routine added</string>
 
     <!-- Add routine screen -->
     <string name="add_routine_screen_title_new">New Routine</string>
@@ -200,8 +214,8 @@
     <string name="profile_screen_delete_account_confirm">Delete</string>
     <string name="profile_screen_relogin_title">Sign in again</string>
     <string name="profile_screen_relogin_message">For security, you need to have signed in recently to delete your account. Sign out, sign back in and try again.</string>
-    <string name="profile_screen_rest_alerts">Rest alerts</string>
-    <string name="profile_screen_rest_alerts_hint">Get notified when each rest ends, also on your band or watch</string>
+    <string name="profile_screen_rest_alerts">Notifications</string>
+    <string name="profile_screen_rest_alerts_hint">Rest alerts and routines shared with you</string>
     <string name="profile_screen_rest_alerts_on">On</string>
     <string name="profile_screen_rest_alerts_off">Off</string>
     <string name="profile_screen_rest_alerts_denied">Alerts are off. Turn them on in your system settings, under GymRoutine notifications.</string>

@@ -12,9 +12,16 @@ import dev.bonygod.gymroutine.auth.domain.mapper.toDomain
 import dev.bonygod.gymroutine.auth.domain.mapper.toDto
 import dev.bonygod.gymroutine.auth.domain.model.ExternalAuthCredential
 import dev.bonygod.gymroutine.auth.domain.model.User
+import dev.bonygod.gymroutine.getPlatform
+import dev.bonygod.gymroutine.sharing.data.mapper.FIELD_FROM_UID
+import dev.bonygod.gymroutine.sharing.data.mapper.FIELD_TO_EMAIL
+import dev.bonygod.gymroutine.sharing.data.mapper.ROUTINE_INVITES_COLLECTION
+import dev.bonygod.gymroutine.sharing.domain.mapper.normalizeEmail
 import dev.gitlive.firebase.auth.FirebaseAuth
-import dev.gitlive.firebase.firestore.CollectionReference
+import dev.gitlive.firebase.firestore.FieldPath
+import dev.gitlive.firebase.firestore.FieldValue
 import dev.gitlive.firebase.firestore.FirebaseFirestore
+import dev.gitlive.firebase.firestore.Query
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.time.Clock
@@ -132,11 +139,32 @@ class AuthRemoteDataSourceImpl(
         deleteAllDocuments(userDocument.collection(ROUTINES_COLLECTION))
         deleteAllDocuments(userDocument.collection(WORKOUT_LOGS_COLLECTION))
         deleteAllDocuments(userDocument.collection(WORKOUT_SESSIONS_COLLECTION))
+        deleteAllDocuments(firestore.collection(ROUTINE_INVITES_COLLECTION).where { FIELD_FROM_UID equalTo uid })
+        user.email?.normalizeEmail()?.takeIf { it.isNotEmpty() }?.let { email ->
+            deleteAllDocuments(firestore.collection(ROUTINE_INVITES_COLLECTION).where { FIELD_TO_EMAIL equalTo email })
+        }
         userDocument.delete()
         user.delete()
     }
 
-    private suspend fun deleteAllDocuments(collection: CollectionReference) {
+    override suspend fun savePushToken(token: String) {
+        val uid = auth.currentUser?.uid ?: return
+        val platform = getPlatform()
+        usersCollection.document(uid).updateFields {
+            FieldPath(FIELD_FCM_TOKENS, token, "platform") to platform.os
+            FieldPath(FIELD_FCM_TOKENS, token, "updatedAt") to FieldValue.serverTimestamp
+            FIELD_LANGUAGE to platform.language
+        }
+    }
+
+    override suspend fun removePushToken(token: String) {
+        val uid = auth.currentUser?.uid ?: return
+        usersCollection.document(uid).updateFields {
+            FieldPath(FIELD_FCM_TOKENS, token) to FieldValue.delete
+        }
+    }
+
+    private suspend fun deleteAllDocuments(collection: Query) {
         collection.get().documents.forEach { it.reference.delete() }
     }
 
@@ -154,6 +182,8 @@ class AuthRemoteDataSourceImpl(
 
     private companion object {
         const val USERS_COLLECTION = "users"
+        const val FIELD_FCM_TOKENS = "fcmTokens"
+        const val FIELD_LANGUAGE = "language"
         const val ROUTINES_COLLECTION = "routines"
         const val WORKOUT_LOGS_COLLECTION = "workoutLogs"
         const val WORKOUT_SESSIONS_COLLECTION = "workoutSessions"
