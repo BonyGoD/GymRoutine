@@ -15,4 +15,5 @@ sealed class WorkoutEvent {
         val recoveredFrom: String? = null,
     ) : WorkoutEvent()
     data object OnBackClick : WorkoutEvent()
+    data class OnNotificationPermissionResult(val granted: Boolean) : WorkoutEvent()
 }

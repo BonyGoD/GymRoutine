@@ -69,6 +69,8 @@ import androidx.compose.ui.unit.sp
 import dev.bonygod.admob.kmp.ui.BannerAd
 import dev.bonygod.admob.kmp.ui.rememberInterstitialAd
 import dev.bonygod.gymroutine.getPlatform
+import dev.bonygod.gymroutine.notifications.RestAlerts
+import dev.bonygod.gymroutine.notifications.rememberNotificationPermissionRequester
 import dev.bonygod.gymroutine.routines.domain.model.Exercise
 import dev.bonygod.gymroutine.workout.ui.WorkoutViewModel
 import dev.bonygod.gymroutine.workout.ui.interactions.WorkoutEvent
@@ -112,6 +114,9 @@ fun WorkoutScreen(
 ) {
     val state by viewModel.state.collectAsState()
     val colorScheme = MaterialTheme.colorScheme
+    val requestNotificationPermission = rememberNotificationPermissionRequester { granted ->
+        viewModel.onEvent(WorkoutEvent.OnNotificationPermissionResult(granted))
+    }
 
     LaunchedEffect(routineId) {
         viewModel.onEvent(WorkoutEvent.OnInit(routineId))
@@ -206,7 +211,13 @@ fun WorkoutScreen(
                     onToggle = { viewModel.onEvent(WorkoutEvent.OnToggleExercise(index)) },
                     onUpdateWeight = { viewModel.onEvent(WorkoutEvent.OnUpdateWeight(index, it)) },
                     onUpdateReps = { viewModel.onEvent(WorkoutEvent.OnUpdateReps(index, it)) },
-                    onStartRest = { viewModel.onEvent(WorkoutEvent.OnStartRest(index)) },
+                    onStartRest = {
+                        if (!RestAlerts.wasPermissionRequested()) {
+                            RestAlerts.markPermissionRequested()
+                            requestNotificationPermission()
+                        }
+                        viewModel.onEvent(WorkoutEvent.OnStartRest(index))
+                    },
                     onToggleSkip = { viewModel.onEvent(WorkoutEvent.OnToggleSkipExercise(index)) },
                     onSaveProgress = { viewModel.onEvent(WorkoutEvent.OnSaveExerciseProgress(index)) },
                 )

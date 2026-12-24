@@ -7,6 +7,7 @@ import dev.bonygod.gymroutine.core.crashlytics.reportFailure
 import dev.bonygod.gymroutine.core.navigation.BottomTab
 import dev.bonygod.gymroutine.core.navigation.Navigator
 import dev.bonygod.gymroutine.core.navigation.Routes
+import dev.bonygod.gymroutine.notifications.RestAlerts
 import dev.bonygod.gymroutine.routines.domain.model.Routine
 import dev.bonygod.gymroutine.routines.domain.model.withProgress
 import dev.bonygod.gymroutine.routines.domain.usecase.GetRoutinesUseCase
@@ -21,6 +22,8 @@ import dev.bonygod.gymroutine.workout.ui.interactions.WorkoutEffect
 import dev.bonygod.gymroutine.workout.ui.interactions.WorkoutEvent
 import dev.bonygod.gymroutine.workout.ui.interactions.WorkoutState
 import dev.bonygod.gymroutine.workout.ui.model.ActiveRest
+import gymroutine.composeapp.generated.resources.Res
+import gymroutine.composeapp.generated.resources.rest_alert_title
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -31,6 +34,7 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
+import org.jetbrains.compose.resources.getString
 import kotlin.time.Clock
 
 private const val REST_TICK_MILLIS = 1_000L
@@ -83,13 +87,30 @@ class WorkoutViewModel(
             is WorkoutEvent.OnUpdateReps -> setState { updateReps(event.index, event.reps) }
             is WorkoutEvent.OnStartRest -> onStartRest(event.index)
             is WorkoutEvent.OnDismissRestDone -> setState { dismissRestDone() }
-            is WorkoutEvent.OnToggleSkipExercise -> {
-                setState { toggleSkipExercise(event.index) }
-                persistSession()
-            }
+            is WorkoutEvent.OnToggleSkipExercise -> onToggleSkipExercise(event.index)
             is WorkoutEvent.OnSaveExerciseProgress -> scheduleSave(event.index)
             is WorkoutEvent.OnFinishWorkout -> finishWorkout(event.routineId, event.routineName, event.recoveredFrom)
             is WorkoutEvent.OnBackClick -> onBackClick()
+            is WorkoutEvent.OnNotificationPermissionResult -> onNotificationPermissionResult(event.granted)
+        }
+    }
+
+    private fun onToggleSkipExercise(index: Int) {
+        val hadActiveRest = index in _state.value.activeRests
+        setState { toggleSkipExercise(index) }
+        if (hadActiveRest) RestAlerts.cancel(index)
+        persistSession()
+    }
+
+    private fun onNotificationPermissionResult(granted: Boolean) {
+        if (!granted) return
+        val state = _state.value
+        viewModelScope.launch {
+            val title = getString(Res.string.rest_alert_title)
+            state.activeRests.forEach { (index, rest) ->
+                val exercise = state.exercises.getOrNull(index) ?: return@forEach
+                RestAlerts.schedule(index, rest.endsAtMillis, title, exercise.name)
+            }
         }
     }
 
@@ -149,9 +170,13 @@ class WorkoutViewModel(
         val state = _state.value
         val exercise = state.exercises.getOrNull(index) ?: return
         if (exercise.restSeconds <= 0 || index in state.activeRests) return
-        setState { startRest(index, ActiveRest.start(nowMillis(), exercise.restSeconds)) }
+        val rest = ActiveRest.start(nowMillis(), exercise.restSeconds)
+        setState { startRest(index, rest) }
         if (restTicker?.isActive != true) {
             restTicker = viewModelScope.launch { runRestTicker() }
+        }
+        viewModelScope.launch {
+            RestAlerts.schedule(index, rest.endsAtMillis, getString(Res.string.rest_alert_title), exercise.name)
         }
     }
 
@@ -221,6 +246,7 @@ class WorkoutViewModel(
         restTicker = null
         cancelAndFlushSaveJobs()
         currentRoutine = null
+        RestAlerts.cancelAll()
         setState { WorkoutState() }
     }
 
@@ -269,6 +295,7 @@ class WorkoutViewModel(
 
     private fun finishWorkout(routineId: String, routineName: String, recoveredFrom: String? = null) {
         if (userId.isEmpty()) return
+        RestAlerts.cancelAll()
         viewModelScope.launch {
             setState { showLogging() }
             cancelAndFlushSaveJobs()
